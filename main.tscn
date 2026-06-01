@@ -1,0 +1,624 @@
+[gd_scene format=3 uid="uid://chb7ig2ofr5rd"]
+
+[ext_resource type="Script" uid="uid://d10676yb8t0j8" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://dec14aqrgua5w" path="res://Photos-3-001/InNOutSign.png" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bhfilsytbuu3p" path="res://Photos-3-001/building.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://clxrpnecd3som" path="res://Photos-3-001/BurgerBurger.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cign3erbggok8" path="res://Photos-3-001/bush.png" id="4_7mycd"]
+[ext_resource type="Texture2D" uid="uid://dq8lw00l56rnj" path="res://Photos-3-001/goobr.png" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://dhl4gex43pwrw" path="res://Ambuga - 6:1:26, 12.36 AM.mp3" id="7_272bh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_1bvp3"]
+background_mode = 2
+sky = SubResource("Sky_h2yge")
+tonemap_mode = 2
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0xm2m"]
+load_path = "res://.godot/imported/PXL_20260601_034846159.jpg-1481cedeab6405f05f46ea706ac930e1.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0.4045111, 0.40451115, 0.4045111, 1)
+albedo_texture = SubResource("CompressedTexture2D_0xm2m")
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lquwl"]
+size = Vector2(16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1bvp3"]
+load_path = "res://.godot/imported/PXL_20260601_034312646.jpg-c9c1262653e8f2eff26b57e2924b96ef.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(0.48, 0.39887998, 0.2928, 1)
+albedo_texture = SubResource("CompressedTexture2D_1bvp3")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("2_0xm2m")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7mycd"]
+size = Vector2(4, 4)
+center_offset = Vector3(0.16, 0, 0)
+
+[sub_resource type="Animation" id="Animation_0xm2m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.6632987, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h2yge"]
+resource_name = "sign_spin"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.6632987, 0, 0), Vector3(1.6632987, 0, 6.2831855)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1bvp3"]
+_data = {
+&"RESET": SubResource("Animation_0xm2m"),
+&"sign_spin": SubResource("Animation_h2yge")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("3_h2yge")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_272bh"]
+
+[sub_resource type="Animation" id="Animation_1bvp3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lquwl"]
+resource_name = "house_bounce"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(0.7, 1.3, 1.1), Vector3(1, 1, 1), Vector3(0.7, 1.3, 1.1), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.08726646, 0), Vector3(0, 0, 0), Vector3(0, -0.08726646, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7mycd"]
+_data = {
+&"RESET": SubResource("Animation_1bvp3"),
+&"house_bounce": SubResource("Animation_lquwl")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kek77"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(0.5158667, 0.5158667, 0.51586664, 1)
+albedo_texture = ExtResource("4_7mycd")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4c57u"]
+size = Vector2(1, 1)
+
+[sub_resource type="Animation" id="Animation_4c57u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_efxa6"]
+resource_name = "tree_wobble"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 0.5, 1), Vector3(1, 1, 1), Vector3(1, 0.5, 1), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.31, 0), Vector3(0, 0, 0), Vector3(0, 0.31, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dg77c"]
+_data = {
+&"RESET": SubResource("Animation_4c57u"),
+&"tree_wobble": SubResource("Animation_efxa6")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(0.5237806, 0.5237806, 0.5237805, 1)
+albedo_texture = ExtResource("4_1bvp3")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5vw27"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mycd"]
+size = Vector3(0.55630493, 1.8126221, 0.57940674)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("5_lquwl")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kek77"]
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lquwl"]
+size = Vector3(17, 1, 19)
+
+[sub_resource type="Animation" id="Animation_7mycd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_272bh"]
+resource_name = "golwobble"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.5707964, -0.17453292, 0), Vector3(1.5707964, 0.17453292, 0), Vector3(4.712389, -0.17453292, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5vw27"]
+_data = {
+&"RESET": SubResource("Animation_7mycd"),
+&"golwobble": SubResource("Animation_272bh")
+}
+
+[sub_resource type="Animation" id="Animation_5vw27"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0.17453292, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kek77"]
+resource_name = "score_wobble"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.1, 1.1, 1.1), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.2217305, 0.08726646, 0), Vector3(-1.7453293, -0.08726646, 0), Vector3(-1.2217305, 0.08726646, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4c57u"]
+_data = {
+&"RESET": SubResource("Animation_5vw27"),
+&"score_wobble": SubResource("Animation_kek77")
+}
+
+[node name="Main" type="Node3D" unique_id=633565814]
+script = ExtResource("1_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1434578490]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1730789517]
+environment = SubResource("Environment_1bvp3")
+
+[node name="Concrete" type="MeshInstance3D" parent="." unique_id=994621303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13566446, 0)
+material_override = SubResource("StandardMaterial3D_h2yge")
+mesh = SubResource("PlaneMesh_lquwl")
+
+[node name="Dirt" type="CSGCombiner3D" parent="." unique_id=1069060947]
+material_override = SubResource("StandardMaterial3D_lquwl")
+
+[node name="DirtMain" type="CSGBox3D" parent="Dirt" unique_id=1942330926]
+size = Vector3(16, 1, 17)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Dirt" unique_id=139258633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7768555, 0.51177025, 3)
+operation = 2
+size = Vector3(13.553711, 1, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Dirt" unique_id=927309458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.51177025, -3)
+operation = 2
+size = Vector3(8, 1, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Dirt" unique_id=904695388]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.5, 0.51177025, 0)
+operation = 2
+size = Vector3(6, 1, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Dirt" unique_id=1335822245]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.5, 0.51177025, -1)
+operation = 2
+size = Vector3(5, 1, 1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Dirt" unique_id=1885744945]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.5000005, 0.51177025, -0.9999999)
+operation = 2
+size = Vector3(3, 1, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Dirt" unique_id=833646775]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 2.5000005, 0.51177025, 0.30444336)
+operation = 2
+size = Vector3(1.6088867, 1, 1)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Dirt" unique_id=326270168]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0.5, 0.51177025, 0.055908203)
+operation = 2
+size = Vector3(1.1118164, 1, 1)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Dirt" unique_id=1317900910]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.4999999, 0.51177025, 1.0000001)
+operation = 2
+size = Vector3(5, 1, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=150047978]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.5, 5.905, 0)
+
+[node name="Goobers" type="Node3D" parent="." unique_id=503127086]
+
+[node name="GooberSequence" type="Node3D" parent="." unique_id=1403918834]
+
+[node name="Wp0" type="Marker3D" parent="GooberSequence" unique_id=1518373573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
+
+[node name="Wp1" type="Marker3D" parent="GooberSequence" unique_id=916978796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 3)
+
+[node name="Wp2" type="Marker3D" parent="GooberSequence" unique_id=1469636701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -3)
+
+[node name="Wp3" type="Marker3D" parent="GooberSequence" unique_id=1608605736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -3)
+
+[node name="Wp4" type="Marker3D" parent="GooberSequence" unique_id=2127470724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 1)
+
+[node name="Wp5" type="Marker3D" parent="GooberSequence" unique_id=152356683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1)
+
+[node name="Wp6" type="Marker3D" parent="GooberSequence" unique_id=1712624782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -1)
+
+[node name="Wp7" type="Marker3D" parent="GooberSequence" unique_id=117701677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -1)
+
+[node name="Wp8" type="Marker3D" parent="GooberSequence" unique_id=2058806372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2)
+
+[node name="Decorations" type="Node3D" parent="." unique_id=1579424343]
+
+[node name="SignBase" type="Node3D" parent="Decorations" unique_id=343175770]
+transform = Transform3D(1, 0, 0, 0, 0.6059884, 0.7954735, 0, -0.7954735, 0.6059884, -1.3274772, 0.5, -0.353257)
+
+[node name="Sign" type="MeshInstance3D" parent="Decorations/SignBase" unique_id=450805835]
+transform = Transform3D(1, 0, 0, 0, -0.09237053, -0.9957246, 0, 0.9957246, -0.09237053, 0.18472517, 1.446431, 0.09987132)
+material_override = SubResource("StandardMaterial3D_1bvp3")
+mesh = SubResource("PlaneMesh_7mycd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Decorations/SignBase" unique_id=454791091]
+libraries/ = SubResource("AnimationLibrary_1bvp3")
+autoplay = &"sign_spin"
+
+[node name="BuildingBase" type="Node3D" parent="Decorations" unique_id=1977939031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.539197, 0.50000024, 0.42862856)
+
+[node name="Building" type="MeshInstance3D" parent="Decorations/BuildingBase" unique_id=1693518525]
+transform = Transform3D(1, 0, 0, 0, 0.92658114, -0.37609488, 0, 0.37609488, 0.92658114, 2.3841858e-07, 0.37985563, 0.112247944)
+material_override = SubResource("StandardMaterial3D_7mycd")
+mesh = SubResource("PlaneMesh_272bh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Decorations/BuildingBase" unique_id=443776401]
+libraries/ = SubResource("AnimationLibrary_7mycd")
+autoplay = &"house_bounce"
+speed_scale = 2.0
+
+[node name="Bushes" type="Node3D" parent="Decorations" unique_id=1583037992]
+
+[node name="Bush" type="MeshInstance3D" parent="Decorations/Bushes" unique_id=374880172]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.49999997, 0, 0.49999997, 0.8660253, -4.412633, 0.83869123, 0.16130924)
+material_override = SubResource("StandardMaterial3D_kek77")
+mesh = SubResource("PlaneMesh_4c57u")
+
+[node name="Bush2" type="MeshInstance3D" parent="Decorations/Bushes" unique_id=81499032]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.49999997, 0, 0.49999997, 0.8660253, -3.4124722, 0.83869123, 2.017015)
+material_override = SubResource("StandardMaterial3D_kek77")
+mesh = SubResource("PlaneMesh_4c57u")
+
+[node name="Bush3" type="MeshInstance3D" parent="Decorations/Bushes" unique_id=456654736]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.49999997, 0, 0.49999997, 0.8660253, -4.478686, 0.83869123, -2.4576845)
+material_override = SubResource("StandardMaterial3D_kek77")
+mesh = SubResource("PlaneMesh_4c57u")
+
+[node name="Bush4" type="MeshInstance3D" parent="Decorations/Bushes" unique_id=961130687]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.49999997, 0, 0.49999997, 0.8660253, 3.2981973, 0.83869123, -2.0133371)
+material_override = SubResource("StandardMaterial3D_kek77")
+mesh = SubResource("PlaneMesh_4c57u")
+
+[node name="Bush5" type="MeshInstance3D" parent="Decorations/Bushes" unique_id=123667173]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.49999997, 0, 0.49999997, 0.8660253, -2.3460526, 0.83869123, -1.7573061)
+material_override = SubResource("StandardMaterial3D_kek77")
+mesh = SubResource("PlaneMesh_4c57u")
+
+[node name="Bush6" type="MeshInstance3D" parent="Decorations/Bushes" unique_id=985811544]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.49999997, 0, 0.49999997, 0.8660253, 1.1654348, 0.8386915, 1.9915478)
+material_override = SubResource("StandardMaterial3D_kek77")
+mesh = SubResource("PlaneMesh_4c57u")
+
+[node name="Bush7" type="MeshInstance3D" parent="Decorations/Bushes" unique_id=1076291197]
+transform = Transform3D(1, 0, 0, 0, 0.8660253, -0.49999997, 0, 0.49999997, 0.8660253, 5.5695353, 0.8386915, -0.5299287)
+material_override = SubResource("StandardMaterial3D_kek77")
+mesh = SubResource("PlaneMesh_4c57u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Decorations/Bushes" unique_id=1442559950]
+libraries/ = SubResource("AnimationLibrary_dg77c")
+autoplay = &"tree_wobble"
+
+[node name="Burgers" type="Node3D" parent="." unique_id=1647231449]
+
+[node name="BurgerSource" type="Node3D" parent="." unique_id=1160835897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, 1.2)
+visible = false
+
+[node name="Burger" type="Node3D" parent="BurgerSource" unique_id=169168640]
+
+[node name="BurgerBurger" type="MeshInstance3D" parent="BurgerSource/Burger" unique_id=880935563]
+transform = Transform3D(0.41, 0, 0, 0, 0.41, 0, 0, 0, 0.41, 0, 0.27761936, 0)
+material_override = SubResource("StandardMaterial3D_272bh")
+mesh = SubResource("PlaneMesh_5vw27")
+
+[node name="BurgerArea" type="Area3D" parent="BurgerSource/Burger" unique_id=1022867074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37843055, 0)
+collision_layer = 256
+collision_mask = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BurgerSource/Burger/BurgerArea" unique_id=1461273434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005996704, 0.4063111, -0.013641357)
+shape = SubResource("BoxShape3D_7mycd")
+
+[node name="GooberSource" type="Node3D" parent="." unique_id=2097715212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 3)
+
+[node name="Goober" type="Node3D" parent="GooberSource" unique_id=1900350640]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GooberSource/Goober" unique_id=722881914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37198812, 0)
+material_override = SubResource("StandardMaterial3D_5vw27")
+mesh = SubResource("PlaneMesh_kek77")
+
+[node name="GooberArea" type="Area3D" parent="GooberSource/Goober" unique_id=914311927]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GooberSource/Goober/GooberArea" unique_id=805747590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0026245117, 0.40631104, -0.037231445)
+shape = SubResource("BoxShape3D_7mycd")
+
+[node name="Mouser" type="StaticBody3D" parent="." unique_id=2064186799]
+collision_layer = 16
+collision_mask = 16
+
+[node name="MouserShape" type="CollisionShape3D" parent="Mouser" unique_id=790693485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13648534, 0)
+shape = SubResource("BoxShape3D_lquwl")
+
+[node name="GameOverScreen" type="Node" parent="." unique_id=1430647036]
+process_mode = 3
+
+[node name="GameOverLabel" type="Label3D" parent="GameOverScreen" unique_id=506203877]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.6994872, 1.3875532)
+visible = false
+pixel_size = 0.01
+shaded = true
+text = "The game is unfortunately over"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GameOverScreen/GameOverLabel" unique_id=1214391304]
+libraries/ = SubResource("AnimationLibrary_5vw27")
+autoplay = &"golwobble"
+
+[node name="GameOverButton" type="Button" parent="GameOverScreen" unique_id=501784831]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = -62.0
+offset_right = 136.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.88, 0.60573334, 0.396, 1)
+theme_override_font_sizes/font_size = 32
+text = "Retry"
+
+[node name="ScoreLabel" type="Label3D" parent="." unique_id=661618799]
+transform = Transform3D(0.9848077, -0.17364818, -7.590403e-09, 0, -4.371139e-08, 1, -0.17364818, -0.9848077, -4.304731e-08, 0.8868432, 1.7979691, -1.5378153)
+pixel_size = 0.008
+modulate = Color(1, 0.63529414, 0, 1)
+text = "Money: $10.00"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ScoreLabel" unique_id=1962495965]
+libraries/ = SubResource("AnimationLibrary_4c57u")
+autoplay = &"score_wobble"
+
+[node name="InstructionsLabel" type="Label3D" parent="." unique_id=417882783]
+transform = Transform3D(0.9848077, -0.17364818, -7.590403e-09, 0, -4.371139e-08, 1, -0.17364818, -0.9848077, -4.304731e-08, -0.7607113, 1.7979691, 1.4817395)
+outline_modulate = Color(0.5840388, 0.36917332, 5.7756904e-07, 1)
+text = "Feed the beastly trucks by
+clicking to deliver burgers!"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InstructionsLabel" unique_id=765833824]
+libraries/ = SubResource("AnimationLibrary_4c57u")
+autoplay = &"score_wobble"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1029663777]
+stream = ExtResource("7_272bh")
+autoplay = true
+
+[connection signal="area_entered" from="GooberSource/Goober/GooberArea" to="." method="_on_goober_area_area_entered" flags=18]
+[connection signal="body_entered" from="GooberSource/Goober/GooberArea" to="." method="_on_goober_area_body_entered" flags=18]
+[connection signal="input_event" from="Mouser" to="." method="_on_mouser_input_event"]
+[connection signal="pressed" from="GameOverScreen/GameOverButton" to="." method="_on_game_over_button_pressed"]
